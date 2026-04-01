@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="11.322" tests="1" failures="1">
+  <testsuite name="Root Suite" timestamp="2026-04-01T00:42:29" tests="0" file="cypress\e2e\carrinho.cy.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Carrinho" timestamp="2026-04-01T00:42:29" tests="1" time="11.315" failures="1">
+    <testcase name="Carrinho Adicionar e remover carrinho no usuário com bug" time="0.000" classname="Adicionar e remover carrinho no usuário com bug">
+      <failure message="Timed out retrying after 4000ms: expected &apos;&lt;span.shopping_cart_badge&gt;&apos; to have text &apos;0&apos;, but the text was &apos;1&apos;" type="AssertionError"><![CDATA[AssertionError: Timed out retrying after 4000ms: expected '<span.shopping_cart_badge>' to have text '0', but the text was '1'
+    at Context.eval (webpack://qadata/./cypress/e2e/carrinho.cy.js:36:52)
+
+      + expected - actual
+
+      -'1'
+      +'0'
+      ]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>
