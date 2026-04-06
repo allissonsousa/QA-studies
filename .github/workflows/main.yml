@@ -1,0 +1,16 @@
+name: End-to-end tests
+on: [push, pull_request] # Garante que rode em ambos os eventos
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cypress run
+        uses: cypress-io/github-action@v6
+        run: npm install
+        with:
+          # É aqui que você avisa ao GitHub que o projeto está na subpasta
+          working-directory: ./QAdata
