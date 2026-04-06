@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="11.101" tests="2" failures="2">
+  <testsuite name="Root Suite" timestamp="2026-04-02T21:13:19" tests="0" file="cypress\e2e\carrinho.cy.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Carrinho" timestamp="2026-04-02T21:13:19" tests="2" time="11.097" failures="2">
+    <testcase name="Carrinho Adicionar produto ao carrinho com sucesso" time="0.000" classname="Adicionar produto ao carrinho com sucesso">
+      <failure message="`cy.click()` failed because it requires a DOM element.
+
+The subject received was:
+
+  &gt; `&lt;document&gt;`
+
+The previous command that ran was:
+
+  &gt; `cy.get()`" type="CypressError"><![CDATA[CypressError: `cy.click()` failed because it requires a DOM element.
+
+The subject received was:
+
+  > `<document>`
+
+The previous command that ran was:
+
+  > `cy.get()`
+    at isElement (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:153253:58)
+    at validateType (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:153102:14)
+    at Object.isType (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:153133:7)
+    at $Cy.pushSubject (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:146732:22)
+    at wrapped (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:146286:19)
+From Your Spec Code:
+    at Inventory.adicionarProdutoaoCarrinho (webpack://qadata/./cypress/pages/inventory/index.js:13:29)
+    at Context.eval (webpack://qadata/./cypress/e2e/carrinho.cy.js:13:18)]]></failure>
+    </testcase>
+    <testcase name="Carrinho Remover produto do carrinho" time="0.000" classname="Remover produto do carrinho">
+      <failure message="Timed out retrying after 4000ms: Expected to find element: `[data-test=&quot;shopping-cart-badge&quot;]`, but never found it." type="AssertionError"><![CDATA[AssertionError: Timed out retrying after 4000ms: Expected to find element: `[data-test="shopping-cart-badge"]`, but never found it.
+    at Context.eval (webpack://qadata/./cypress/e2e/carrinho.cy.js:31:52)]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

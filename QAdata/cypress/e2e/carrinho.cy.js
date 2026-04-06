@@ -1,45 +1,46 @@
-describe('Carrinho', () => {
-beforeEach(() => {
+import Login from "../pages/login";
+import Inventory from "../pages/inventory";
+import Header from "../pages/header";
+import Cart from "../pages/cart";
+
+describe("Carrinho", () => {
+  beforeEach(() => {
     //arange
-    cy.visit('https://www.saucedemo.com')
-})
-    it('Adicionar produto ao carrinho com sucesso', () => {
-        //Arrange - Preparação do teste
+    Login.visitarPagina();
+    Login.preencherCredenciaisValidas();
+  });
+  it("Adicionar produto ao carrinho com sucesso", () => {
+    //Act - Ação do teste
+    Inventory.adicionarProdutoaoCarrinho("Sauce Labs Backpack");
+    Header.validadeQuantidadeCarrinho("1");
+    Header.acessarCarrinho();
 
-        cy.get('[data-test="username"]').type('standard_user')
-        cy.get('[data-test="password"]').type('secret_sauce')
-        cy.get('[data-test="login-button"]').click()
+    //assert - Verificação do teste
+    Cart.validarEndereçoCarrinho();
+    Cart.validarProdutoNoCarrinho("Sauce Labs Backpack");
+  });
 
-        //Act - Ação do teste
+  it("Remover produto do carrinho na pagina do carrinho com sucesso", () => {
+    //arrange - Preparação do teste
+    Inventory.adicionarProdutoaoCarrinho("Sauce Labs Backpack");
+    Header.acessarCarrinho();
 
-        cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click()
-        cy.get('[data-test="shopping-cart-badge"]').should('be.visible').and('have.text', '1')
-        cy.get('#shopping_cart_container').click()
+    //act - Ação do teste
+    Cart.removerProdutoDoCarrinho("Sauce Labs Backpack");
 
-        //Assert - Verificação do teste
-        cy.url().should('eq','https://www.saucedemo.com/cart.html')
-        cy.contains('Sauce Labs Backpack').should('be.visible')
-    })
+    //assert - Verificação do teste
+    Cart.validarCarrinhoVazio();
+  });
 
-    it('Adicionar e remover carrinho no usuário com bug', () => {
-        //Arrange - Preparação do teste, login com usuario bugado
+  it("Remover produto do carrinho na pagina de inventário com sucesso", () => {
+    //arrange - Preparação do teste
+    Inventory.adicionarProdutoaoCarrinho("Sauce Labs Backpack");
 
-    
-        cy.get('[data-test="username"]').type('problem_user')
-        cy.get('[data-test="password"]').type('secret_sauce')
-        cy.get('[data-test="login-button"]').click()
+    //act - Ação do teste
+    Inventory.removerProdutoDoCarrinho("Sauce Labs Backpack");
 
-        //Act - açaõ do teste
+    //assert - Verificação do teste
+    Header.validarQuantidadeCarrinhoVazio();
+  });
 
-        cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click()
-        cy.screenshot('Produto adicionado ao carrinho')
-        cy.get('[data-test="remove-sauce-labs-backpack"]').click()
-
-        //Assert - Verficação do teste
-
-        cy.get('[data-test="shopping-cart-badge"]').should('have.text', '0')
-        cy.screenshot('Remoção de produto do carrinho')
-
-    })
-
-})
+});
