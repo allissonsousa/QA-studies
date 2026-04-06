@@ -17,6 +17,10 @@
     "cypress": "^15.13.0",
     "cypress-mochawesome-reporter": "^4.0.2",
     "cypress-multi-reporters": "^2.0.5",
+    "dotenv": "^17.4.1",
     "mocha-junit-reporter": "^2.2.1"
+  },
+  "dependencies": {
+    "gitignore": "^0.7.0"
   }
 }
