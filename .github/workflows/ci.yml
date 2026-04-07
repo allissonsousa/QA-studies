@@ -1,5 +1,5 @@
 name: End-to-end tests
-on: [push, pull_request] # Garante que rode em ambos os eventos
+on: [push, pull_request]
 
 jobs:
   cypress-run:
@@ -7,9 +7,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        working-directory: ./QAdata
+        run: npm install
 
       - name: Cypress run
         uses: cypress-io/github-action@v6
         with:
-          # É aqui que você avisa ao GitHub que o projeto está na subpasta
           working-directory: ./QAdata
+        env:
+          CYPRESS_USERNAME_APP: standard-user
+          CYPRESS_PASSWORD: secret_sauce
