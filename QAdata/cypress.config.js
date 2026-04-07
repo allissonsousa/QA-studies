@@ -11,7 +11,7 @@ module.exports = defineConfig({
       reportPageTitle: 'Relatório de Testes',
       embeddedScreenshots: true,
       inlineAssets: true,
-      saveAllAttempts: false,
+      saveAllAttempts: false
     }
   },
   allowCypressEnv: true,

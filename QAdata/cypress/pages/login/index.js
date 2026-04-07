@@ -6,9 +6,10 @@ class Login{
         cy.visit('/')
     }
 
+
     preencherCredenciaisValidas() {
-        cy.get(el.username).type(Cypress.env('username')),
-        cy.get(el.password).type(Cypress.env('password')),
+        cy.get(el.username).type(Cypress.env('username'));
+        cy.get(el.password).type(Cypress.env('password'));
         cy.get(el.loginButton).click()
     }
 

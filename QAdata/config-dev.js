@@ -3,12 +3,12 @@ const baseConfig = require('./cypress.config')
 const dotenv = require('dotenv');
 const path = require('path');
 
-dotenv.config({path: path.resolve(__dirname, './.env.dev')});
+const result = dotenv.config({path: path.resolve(__dirname, './.env.dev')});
 
 const e2e = {
     baseUrl: process.env.BASE_URL,
     env: {
-        username: process.env.USER,
+        username: process.env.USER_APP,
         password: process.env.PASSWORD,
     }
 }
