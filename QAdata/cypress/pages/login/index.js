@@ -21,7 +21,7 @@ class Login{
     
     validarErroCredenciaisInvalidas(){
         cy.get(el.errorMessage).should('contain.text', 'Username and password do not match any user in this service')
-        cy.url().should('eq','https://www.saucedemo.com/')
+        cy.url().should('eq', Cypress.config().baseUrl)
         cy.screenshot('Erro de credenciais invalidas')
     }
 
