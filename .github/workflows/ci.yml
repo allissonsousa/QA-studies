@@ -1,26 +1,28 @@
 name: End-to-end tests
-on: [push, pull_request]
-
+on: push
 jobs:
   cypress-run:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-      
-      - name: Install dependencies
-        working-directory: ./QAdata
-        run: npm install
-
       - name: Cypress run
         uses: cypress-io/github-action@v6
         with:
           working-directory: ./QAdata
         env:
-          CYPRESS_USERNAME_APP: standard-user
-          CYPRESS_PASSWORD: secret_sauce
+          # Mapeando as secrets para variáveis que o Cypress entende
+          CYPRESS_username: ${{ secrets.USER_APP }}
+          CYPRESS_password: ${{ secrets.PASSWORD }}
+          CYPRESS_BASE_URL: ${{ secrets.BASE_URL }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cypress-reports
+          path: cypress/reports
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cypress-videos
+          path: cypress/videos
+          if-no-files-found: ignore

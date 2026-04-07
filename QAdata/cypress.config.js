@@ -14,7 +14,6 @@ module.exports = defineConfig({
       saveAllAttempts: false
     }
   },
-  allowCypressEnv: true,
   chromeWebSecurity: false,
   e2e: {
     baseUrl: "https://www.saucedemo.com/",
