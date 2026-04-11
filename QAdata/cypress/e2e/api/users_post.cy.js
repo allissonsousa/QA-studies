@@ -5,7 +5,7 @@ describe('Cadastro de usuário via API', () => {
             url: '/usuarios',
             body: {
                 "nome": "João Silva",
-                "email": "joaosilva@de.com",
+                "email": "joaosila@de.com",
                 "password": "senha123",
                 "administrador": "false"
             },

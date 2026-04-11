@@ -19,7 +19,7 @@ module.exports = defineConfig({
       saveAllAttempts: false
     }
   },
-  allowCypressEnv: false,
+  allowCypressEnv: true,
   chromeWebSecurity: false,
   e2e: {
     baseUrl: "https://www.saucedemo.com/",
@@ -31,5 +31,6 @@ module.exports = defineConfig({
    env: {
     username: process.env.USER_APP,
     password: process.env.PASSWORD,
+    
   },
 });
