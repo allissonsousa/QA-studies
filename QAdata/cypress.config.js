@@ -29,7 +29,7 @@ module.exports = defineConfig({
     },
   },
    env: {
-    username: process.env.USER_APP || process.env.USER, // Evite apenas 'USER' devido ao Windows/Linux
+    username: process.env.USER_APP,
     password: process.env.PASSWORD,
   },
 });
