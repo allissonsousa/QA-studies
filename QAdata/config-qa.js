@@ -3,7 +3,7 @@ const baseConfig = require('./cypress.config')
 
 
 const e2e = {
-    baseUrl: "https://www.qa.ambiente.com/",
+    baseUrl: "http://localhost:3000",
     env: {
         username: "qa-sauce",
         password: "qa-sauce123",
